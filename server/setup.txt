@@ -1,0 +1,9 @@
+cd E:\cllg\sem7\ZKP\ZKP_project\backend
+zkp-env\Scripts\activate
+cd E:\cllg\sem7\ZKP\ZKP_project\server
+node index.js
+
+
+npm init -y 
+npm install express cors @google/generative-ai body-parser    
+npm install @google/generative-ai@latest                                                                                  

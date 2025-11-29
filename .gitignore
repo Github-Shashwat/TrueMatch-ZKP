@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+/frontend/node_modules/
+/server/node_modules/
+/backend/node_modules/
+
+# Build artifacts
+*_cpp/
+*_js/
+*.exe
+.DS_Store
+
+# Environment variables (Keys)
+.env
+
+# Keep the important stuff:
+!*.circom
+!*.zkey
+!*.wasm
+!*.json
+!*.md

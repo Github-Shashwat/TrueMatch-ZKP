@@ -1,0 +1,5 @@
+ cd E:\cllg\sem7\ZKP\project
+PS E:\cllg\sem7\ZKP\project> zkp-env\Scripts\activate   
+(zkp-env) PS E:\cllg\sem7\ZKP\project> cd E:\cllg\sem7\ZKP\zk-wallet
+
+npm start
