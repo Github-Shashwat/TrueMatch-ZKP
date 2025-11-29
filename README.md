@@ -15,7 +15,6 @@ TrueMatch is a **decentralized identity aggregation protocol** that uses **Zero-
 To demonstrate the system, we showcase a **Privacy-First Dating App**, where users prove:
 
 * **They are Adult (18+)**
-* **They are Human**
 * **Their credentials are legitimate**
 
 …without ever revealing:
@@ -38,7 +37,7 @@ Everything is proven **client-side**, using **Groth16 NIZKs**.
 5. Repository Structure
 6. Getting Started
 7. Security Audit (Picus Formal Verification)
-8. License
+8. Reproducing the Groth16 Trusted Setup 
 
 ---
 
@@ -187,7 +186,7 @@ All verification happens server-side with zero user data stored.
 ├── server/              # AI Backend (Gemini 2.5)
 │   └── index.js
 └── security/
-    └── AUDIT.md         # Symbolic Execution Logs
+           # Symbolic Execution Logs
 ```
 
 ---
@@ -287,4 +286,57 @@ Exiting Picus with code 0
 ```
 
 </details>
+
+
+
+Here is the **clean, production-ready section** you can paste directly into your README:
+
+---
+
+# **🧪 8. Reproducing the Groth16 Trusted Setup (Advanced Developers Only)**
+
+These steps are **not required** for running TrueMatch.
+They are only for developers who want to **modify the ZK circuits** and re-generate all proving keys from scratch.
+
+The repository already includes:
+
+* `pot12_final.ptau`
+* `aggregator_final.zkey`
+* `verification_key.json`
+
+…but the commands below let you fully reproduce them.
+
+---
+
+## **🔷 Phase 1 — Powers of Tau (Universal Setup)**
+
+```bash
+snarkjs powersoftau new bn128 12 pot12_0000.ptau -v
+snarkjs powersoftau contribute pot12_0000.ptau pot12_0001.ptau --name="TrueMatch Phase 1" -v
+snarkjs powersoftau prepare phase2 pot12_0001.ptau pot12_final.ptau -v
+```
+
+---
+
+## **🔶 Phase 2 — Circuit-Specific Setup**
+
+Generate the proving and verification keys for `aggregator.circom`:
+
+```bash
+snarkjs groth16 setup aggregator.r1cs pot12_final.ptau aggregator_0000.zkey
+snarkjs zkey contribute aggregator_0000.zkey aggregator_final.zkey --name="TrueMatch Phase 2" -v
+snarkjs zkey export verificationkey aggregator_final.zkey verification_key.json
+```
+
+---
+
+## **📌 Notes**
+
+* You only need to run these steps if you **edit or extend** the ZK circuits.
+* Running Powers of Tau again replaces the universal trusted setup.
+* `aggregator_final.zkey` must be moved into your `/public` folder on the frontend to regenerate proofs.
+
+---
+
+
 
