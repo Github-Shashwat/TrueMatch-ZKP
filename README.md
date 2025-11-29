@@ -54,7 +54,7 @@ All signals are aggregated inside a **ZK circuit**, producing a single **Groth16
 
 No raw personal data ever leaves the device.
 
-## 🎥 Proof of Concept > **[Click here to watch the System Demo](LINK_TO_YOUR_YOUTUBE_VIDEO)**
+## 🎥 Proof of Concept > **[Click here to watch the System Demo](https://drive.google.com/file/d/1TnhjTC5mWPJ9cHYH5oHCGMRES9ob-KYw/view?usp=sharing)**
 
 ---
 
