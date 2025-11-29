@@ -55,6 +55,8 @@ All signals are aggregated inside a **ZK circuit**, producing a single **Groth16
 
 No raw personal data ever leaves the device.
 
+## 🎥 Proof of Concept > **[Click here to watch the System Demo](LINK_TO_YOUR_YOUTUBE_VIDEO)**
+
 ---
 
 # **📐 2. Architecture**
@@ -62,38 +64,38 @@ No raw personal data ever leaves the device.
 ### **High-Level Flow**
 
 ```mermaid
-graph TD
-    subgraph "Client Side (User's Browser)"
-        User[👤 User]
-        Input[📝 Private Inputs\n(Age: 2000, OTP: 1234)]
-        Circuit[⚡ ZK Circuit (WASM)]
-        Proof[📜 Groth16 Proof\n(πA, πB, πC)]
-        Witness[🧮 Witness Calculator]
+graph LR
+
+    %% --- Client Side ---
+    subgraph Client_Side
+        A[User]
+        B[Private Inputs: Age=2000, OTP=1234]
+        C[Witness Calculator]
+        D[Intermediate Signals]
+        E[ZK Circuit WASM]
+        F[Groth16 Proof]
+        A --> B --> C --> D --> E --> F
     end
 
-    subgraph "Public Data"
-        Hashes[🔒 Public Commitments\n(Hash on Server)]
+    %% --- Public Data ---
+    subgraph Public_Data
+        G[Public Commitments Hash]
     end
 
-    subgraph "Verification Layer"
-        Verifier[🛡️ TrueMatch Protocol]
-        Result{✅ Valid?}
-        MatchData[💘 Unlock Match Profile]
+    %% --- Verification Layer ---
+    subgraph Verification_Layer
+        H[TrueMatch Verifier]
+        I{Is Valid?}
+        J[Unlock Match Profile]
+        H --> I
+        I -->|Yes| J
+        I -->|No| A
     end
 
-    User --> Input
-    Input --> Witness
-    Hashes --> Witness
-    Witness -->|Intermediate Signals| Circuit
-    Circuit -->|Generate| Proof
-    Proof -->|Submit| Verifier
-    Verifier -->|Check Math| Result
-    Result -- Yes --> MatchData
-    Result -- No --> User
+    %% Cross Connections
+    G --> C
+    F --> H
 
-    style User fill:#f9f,stroke:#333,stroke-width:2px
-    style Circuit fill:#bbf,stroke:#333,stroke-width:2px
-    style Verifier fill:#bfb,stroke:#333,stroke-width:2px
 ```
 
 ---
